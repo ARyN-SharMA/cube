@@ -1,0 +1,10 @@
+# ===== INSTALL ORDER MATTERS =====
+# Step 1: Install pybind11 FIRST (needed to compile C++)
+pybind11>=2.11.0
+
+# Step 2: Then install the rest
+torch>=2.0.0
+numpy>=1.24.0
+tqdm>=4.65.0
+tensorboard>=2.13.0
+matplotlib>=3.7.0

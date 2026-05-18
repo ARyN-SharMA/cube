@@ -1,0 +1,56 @@
+===============================================
+HOW TO USE MINGW WITH PYTHON C++ EXTENSIONS
+===============================================
+
+OPTION 1: Create a distutils config file (Recommended)
+-------------------------------------------------------
+1. Create the file: C:\Users\<YourUsername>\pydistutils.cfg
+
+2. Add this content:
+   [build]
+   compiler=mingw32
+
+3. Then run:
+   pip install .
+
+
+OPTION 2: Use command line flag
+-------------------------------
+pip install . --config-settings="--build-option=--compiler=mingw32"
+
+
+OPTION 3: Set environment variable
+----------------------------------
+In CMD:
+  set DISTUTILS_USE_SDK=1
+  pip install .
+
+In PowerShell:
+  $env:DISTUTILS_USE_SDK="1"
+  pip install .
+
+
+COMMON MINGW ISSUES AND FIXES:
+==============================
+
+Error: "gcc: error: unrecognized command line option '-mno-cygwin'"
+Fix: Your MinGW is too old. Update to MinGW-w64 from:
+     https://www.mingw-w64.org/downloads/
+
+Error: "cannot find -lpython3X"
+Fix: You need Python dev files. Reinstall Python with "pip" and "dev" options checked.
+
+Error: "crt not found" or linker errors
+Fix: Add MinGW to PATH:
+     set PATH=C:\mingw64\bin;%PATH%
+
+
+STILL NOT WORKING?
+==================
+Just use the pure Python fallback - it works without any compiler:
+
+  pip install torch numpy tqdm tensorboard matplotlib
+  python train.py --quick
+
+The Python implementation is ~5-10x slower but perfectly functional for training.
+Once you have a trained model, the inference is fast regardless.
